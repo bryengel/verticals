@@ -1,0 +1,2 @@
+# verticals
+vertical research
