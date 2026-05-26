@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vertical Micro-Drama: Distribution & Monetization Report 2025–2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f0e8;
+    --cream: #ede7d9;
+    --accent: #c8392b;
+    --gold: #b8973a;
+    --muted: #6b6357;
+    --rule: #ccc4b5;
+    --card: #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* MASTHEAD */
+  .masthead {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 72px 48px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .masthead::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 39px,
+      rgba(255,255,255,0.04) 39px,
+      rgba(255,255,255,0.04) 40px
+    );
+    pointer-events: none;
+  }
+  .masthead-inner { max-width: 960px; margin: 0 auto; position: relative; }
+  .masthead-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: block;
+  }
+  .masthead h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+  }
+  .masthead h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .masthead-sub {
+    font-size: 15px;
+    color: rgba(245,240,232,0.65);
+    max-width: 560px;
+    line-height: 1.6;
+  }
+  .masthead-meta {
+    margin-top: 48px;
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 28px;
+  }
+  .stat-pill {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .stat-pill .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--paper);
+    line-height: 1;
+  }
+  .stat-pill .lbl {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+  }
+
+  /* NAV */
+  .toc {
+    background: var(--cream);
+    border-bottom: 1px solid var(--rule);
+    padding: 0 48px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .toc-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .toc-inner::-webkit-scrollbar { display: none; }
+  .toc-inner a {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 18px 20px;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .toc-inner a:hover {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+  }
+
+  /* LAYOUT */
+  .container { max-width: 960px; margin: 0 auto; padding: 0 48px; }
+
+  /* SECTIONS */
+  .section {
+    padding: 80px 0 64px;
+    border-bottom: 1px solid var(--rule);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .section.visible { opacity: 1; transform: none; }
+
+  .section-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+    display: block;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 4vw, 42px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 32px;
+    letter-spacing: -0.01em;
+  }
+  .section-intro {
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--muted);
+    max-width: 680px;
+    margin-bottom: 48px;
+    border-left: 3px solid var(--gold);
+    padding-left: 20px;
+  }
+
+  /* CALLOUT BOX */
+  .callout {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 36px 40px;
+    margin: 40px 0;
+    position: relative;
+  }
+  .callout::before {
+    content: '★';
+    position: absolute;
+    top: -14px;
+    left: 40px;
+    background: var(--accent);
+    color: white;
+    font-size: 12px;
+    padding: 3px 8px;
+    font-family: 'DM Mono', monospace;
+  }
+  .callout h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--gold);
+  }
+  .callout p { font-size: 15px; line-height: 1.7; color: rgba(245,240,232,0.85); }
+
+  /* PLATFORM CARDS */
+  .platform-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2px;
+    margin: 40px 0;
+    background: var(--rule);
+  }
+  .platform-card {
+    background: var(--card);
+    padding: 28px 28px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .platform-card:hover { background: var(--cream); }
+  .platform-tier {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    display: inline-block;
+    width: fit-content;
+  }
+  .tier-1 { background: var(--ink); color: var(--gold); }
+  .tier-2 { background: var(--accent); color: white; }
+  .tier-indie { background: var(--gold); color: var(--ink); }
+  .tier-social { background: var(--cream); color: var(--muted); border: 1px solid var(--rule); }
+
+  .platform-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: 4px;
+  }
+  .platform-card .platform-revenue {
+    font-family: 'DM Mono', monospace;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .platform-card .platform-meta {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .platform-card .platform-access {
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    border-top: 1px solid var(--rule);
+    padding-top: 12px;
+    margin-top: auto;
+    color: var(--ink);
+  }
+  .open { color: #2a7a2a; }
+  .closed { color: var(--accent); }
+  .limited { color: var(--gold); }
+
+  /* TABLE */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 32px 0;
+    font-size: 14px;
+  }
+  .data-table thead tr {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .data-table thead th {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 14px 16px;
+    text-align: left;
+    font-weight: 400;
+  }
+  .data-table tbody tr {
+    border-bottom: 1px solid var(--rule);
+  }
+  .data-table tbody tr:hover { background: var(--cream); }
+  .data-table td {
+    padding: 14px 16px;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .data-table td:first-child {
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  /* STAT ROW */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 2px;
+    margin: 40px 0;
+    background: var(--rule);
+  }
+  .stat-block {
+    background: var(--card);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .stat-block .big {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .stat-block .big.accent { color: var(--accent); }
+  .stat-block .big.gold { color: var(--gold); }
+  .stat-block .caption {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .stat-block .source {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    color: rgba(107,99,87,0.5);
+    text-transform: uppercase;
+    margin-top: auto;
+  }
+
+  /* PROSE */
+  .prose { max-width: 720px; }
+  .prose h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 40px 0 14px;
+    color: var(--ink);
+  }
+  .prose h4 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 28px 0 10px;
+  }
+  .prose p { margin-bottom: 18px; line-height: 1.75; }
+  .prose ul, .prose ol {
+    margin: 16px 0 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .prose li { line-height: 1.65; }
+  .prose strong { font-weight: 500; color: var(--ink); }
+
+  /* RECOMMENDATION STEPS */
+  .rec-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 32px 0;
+    background: var(--rule);
+  }
+  .rec-item {
+    background: var(--card);
+    display: flex;
+    gap: 24px;
+    padding: 24px 28px;
+    align-items: flex-start;
+  }
+  .rec-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--rule);
+    line-height: 1;
+    min-width: 44px;
+    flex-shrink: 0;
+  }
+  .rec-body h4 {
+    font-weight: 500;
+    font-size: 15px;
+    margin-bottom: 6px;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .rec-body p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  /* CAVEAT BOX */
+  .caveat {
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--gold);
+    padding: 20px 24px;
+    margin: 20px 0;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+  .caveat strong { color: var(--ink); font-weight: 500; }
+
+  /* FOOTER */
+  .footer {
+    background: var(--ink);
+    color: rgba(245,240,232,0.4);
+    padding: 48px;
+    margin-top: 0;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    line-height: 1.8;
+    letter-spacing: 0.03em;
+  }
+  .footer-inner { max-width: 960px; margin: 0 auto; }
+  .footer-sources { margin-top: 20px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .masthead, .toc, .container { padding-left: 24px; padding-right: 24px; }
+    .section { padding: 56px 0 48px; }
+    .masthead-meta { gap: 24px; }
+    .toc-inner a { padding: 14px 12px; }
+  }
+
+  /* PRINT */
+  @media print {
+    .toc { display: none; }
+    .section { opacity: 1; transform: none; page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <span class="masthead-label">Industry Research Report · May 2026</span>
+    <h1>Vertical Micro-Drama:<br><em>Distribution, Monetization</em><br>&amp; Audience</h1>
+    <p class="masthead-sub">A comprehensive guide to where indie producers can show and monetize vertical drama series, who is watching, and what they are willing to pay.</p>
+    <div class="masthead-meta">
+      <div class="stat-pill"><span class="num">$14B</span><span class="lbl">Global Market 2026</span></div>
+      <div class="stat-pill"><span class="num">$1.5B</span><span class="lbl">U.S. Market 2026</span></div>
+      <div class="stat-pill"><span class="num">35.7</span><span class="lbl">Min/Day per ReelShort User</span></div>
+      <div class="stat-pill"><span class="num">115%</span><span class="lbl">YOY IAP Growth 2025</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- STICKY NAV -->
+<nav class="toc">
+  <div class="toc-inner">
+    <a href="#tldr">TL;DR</a>
+    <a href="#platforms">Platforms</a>
+    <a href="#monetization">Monetization</a>
+    <a href="#audience">Audience</a>
+    <a href="#recommendations">Roadmap</a>
+    <a href="#caveats">Caveats</a>
+  </div>
+</nav>
+
+<!-- TL;DR -->
+<section id="tldr" class="section">
+  <div class="container">
+    <span class="section-eyebrow">Summary</span>
+    <h2 class="section-title">The Bottom Line</h2>
+
+    <div class="stat-row">
+      <div class="stat-block">
+        <span class="big accent">$11B</span>
+        <span class="caption">Global micro-drama revenue in 2025 (Omdia Q4 data)</span>
+        <span class="source">Omdia · Sensor Tower</span>
+      </div>
+      <div class="stat-block">
+        <span class="big">49%</span>
+        <span class="caption">of global Q1 2025 IAP revenue came from the U.S.</span>
+        <span class="source">Sensor Tower</span>
+      </div>
+      <div class="stat-block">
+        <span class="big gold">$80</span>
+        <span class="caption">Average monthly spend per heavy-paying user (ARPU)</span>
+        <span class="source">Omdia</span>
+      </div>
+      <div class="stat-block">
+        <span class="big accent">100%+</span>
+        <span class="caption">Short-drama app download growth in 2025 vs. −4% for traditional streaming</span>
+        <span class="source">Sensor Tower State of Mobile</span>
+      </div>
+    </div>
+
+    <div class="callout">
+      <h4>Three things to know before reading further</h4>
+      <p><strong>1. The platforms with the biggest audience don't take outside finished series.</strong> ReelShort, DramaBox, and My Drama are vertically integrated. Their "partner production" relationships are work-for-hire vendor deals with full IP buyout — not licensing deals for finished indie series.<br><br>
+      <strong>2. An indie producer's realistic 2026 revenue is a layered stack, not a single home run.</strong> Vurt (50/50 AVOD, non-exclusive), YouTube Shorts (long-tail ad revenue), Patreon (direct fans), and brand-funded episodes are the realistic starting points. A Tier-1 platform buyout is a relationship deal that comes after a performing asset exists, not before.<br><br>
+      <strong>3. The audience is affluent U.S. women 30–60 who spend like mobile gamers.</strong> The paying core unlocks full 80-episode series for $37–$47 per series — more than a Netflix subscription. Marketing costs ~9× production on Tier-1 platforms.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORMS -->
+<section id="platforms" class="section">
+  <div class="container">
+    <span class="section-eyebrow">Section 1</span>
+    <h2 class="section-title">Distribution Platforms</h2>
+    <p class="section-intro">The platform landscape divides cleanly into four tiers. Only two are realistically open to an unknown indie producer today: Vurt (direct AVOD submit) and the social-discovery tier (YouTube Shorts, TikTok, Reels).</p>
+
+    <!-- TIER 1 -->
+    <h3 style="font-family:'Playfair Display',serif;font-size:22px;margin-bottom:16px;margin-top:0;">Tier 1 — The Walled Gardens (Closed to indie buyouts)</h3>
+
+    <div class="platform-grid">
+
+      <div class="platform-card">
+        <span class="platform-tier tier-1">Tier 1</span>
+        <h3>ReelShort</h3>
+        <div class="platform-revenue">$1.2B</div>
+        <div class="platform-meta">Gross consumer spend 2025 · 70M+ MAU · 35.7 min/user/day — beats Netflix mobile (24.8 min). VIP $19.99/wk or $199/yr. Coin packs $1.99–$50.<br><br>Preference: billionaire romance, enemies-to-lovers, supernatural. Requires 60–90 episode series. Prohibits AI in writers' room. No public submission portal. In-house Elastic Heart Studio handles production.</div>
+        <div class="platform-access closed">■ Closed to unsolicited indie submissions</div>
+      </div>
+
+      <div class="platform-card">
+        <span class="platform-tier tier-1">Tier 1</span>
+        <h3>DramaBox</h3>
+        <div class="platform-revenue">$323M</div>
+        <div class="platform-meta">2024 revenue · Only Tier-1 platform publicly reported profitable ($10M net profit) · 44M MAU. Subscription $5.99/wk or $49.99/yr. 2025 Disney Accelerator cohort. First microdrama app on The Trade Desk DSP (Apr 2026).<br><br>More open to AI-hybrid content than ReelShort. Broader genre mix including action, mafia, and family drama. Partners with Stage 32 and Gold House to find writers.</div>
+        <div class="platform-access limited">◆ Limited path via Stage 32 / DramaBox writer competition</div>
+      </div>
+
+      <div class="platform-card">
+        <span class="platform-tier tier-1">Tier 1</span>
+        <h3>My Drama (Holywater)</h3>
+        <div class="platform-revenue">$276M</div>
+        <div class="platform-meta">~Consumer spend 2025 · 55M+ users across Holywater apps · Fox Entertainment equity stake (Oct 2025) · Commitment to 200+ vertical titles. $22M Series A closed Jan 2026 (Horizon Capital, Endeavor Catalyst).<br><br>Dhar Mann Studios deal for 40 microseries (Jan 2026). AI-friendly. First SAG-signatory microdrama: Playback (Apr 2026). No public indie submission portal.</div>
+        <div class="platform-access closed">■ Closed — via Fox Entertainment Studios or reps only</div>
+      </div>
+
+    </div>
+
+    <!-- TIER 2 -->
+    <h3 style="font-family:'Playfair Display',serif;font-size:22px;margin:48px 0 16px;">Tier 2 — Challenger Aggregators (B2B licensing, limited indie paths)</h3>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Platform</th>
+          <th>Owner</th>
+          <th>~Revenue (mid-2025)</th>
+          <th>Indie Access</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>NetShort</td>
+          <td>NETSTORY PTE (Singapore)</td>
+          <td>$18.9M/mo</td>
+          <td>B2B via Singapore HQ; acquiring AI dramas</td>
+        </tr>
+        <tr>
+          <td>GoodShort</td>
+          <td>Singapore New Reading Technology</td>
+          <td>$17.3M/mo</td>
+          <td>Has acquired finished AI series; outreach possible</td>
+        </tr>
+        <tr>
+          <td>DramaWave</td>
+          <td>Skywork AI / Kunlun Tech</td>
+          <td>$17.0M/mo</td>
+          <td>Tightly coupled to in-house SkyReels AI; limited for live-action</td>
+        </tr>
+        <tr>
+          <td>ShortMax</td>
+          <td>Jiuzhou Culture</td>
+          <td>$11.4M/mo</td>
+          <td>Acquires indie/AI titles; also supplies TikTok Minis/PineDrama</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="caveat"><strong>Sales-agent path:</strong> Hong Kong's <strong>Harbour Rights</strong> began sub-distributing Tier-1 titles globally in 2025 (Deadline, Feb 2026), creating a precedent for indie producers to engage a microdrama-specialist sales agent rather than going direct-to-platform for Tier 2 placement.</div>
+
+    <!-- INDIE TIER -->
+    <h3 style="font-family:'Playfair Display',serif;font-size:22px;margin:48px 0 16px;">Indie-Friendly Direct-Submit Platforms</h3>
+
+    <div class="platform-grid">
+
+      <div class="platform-card">
+        <span class="platform-tier tier-indie">Indie-Friendly</span>
+        <h3>Vurt</h3>
+        <div class="platform-revenue">50/50 Rev Split</div>
+        <div class="platform-meta">Miami-based · Founded by Ted Lucas · Launched March 2026 (TechCrunch). Submit directly at myvurtpro.com — 48–72 hour approval to live. Non-exclusive AVOD license. Creators retain full ownership.<br><br>Catalog at launch: 100+ episodes including titles with Kevin Hart and Vivica A. Fox. Free on iOS, Google Play, and web.<br><br>"We want a wallet on the platform where creators can see how revenue is coming in." — Ted Lucas, Founder</div>
+        <div class="platform-access open">● Open — direct submit, non-exclusive, 48–72 hr approval</div>
+      </div>
+
+      <div class="platform-card">
+        <span class="platform-tier tier-indie">Indie-Friendly</span>
+        <h3>Watch Club</h3>
+        <div class="platform-revenue">Commissioned</div>
+        <div class="platform-meta">San Francisco · Founded by Henry Soong (ex-Facebook) · Google Ventures lead backer, Jack Conte (Patreon CEO), Hulu/HBO Max/Meta execs. WGA and SAG-AFTRA signatory.<br><br>Launched Feb 2026 with debut series Return Offer. 10 series at launch. Does not do "reductive damsel-in-distress or billionaire savior plots" — strong creative latitude.<br><br>Access: Reps/WGA channels or direct outreach. No open submission portal.</div>
+        <div class="platform-access limited">◆ Commission-based — via reps or direct outreach</div>
+      </div>
+
+    </div>
+
+    <!-- SOCIAL TIER -->
+    <h3 style="font-family:'Playfair Display',serif;font-size:22px;margin:48px 0 16px;">Social Discovery Tier (Not series buyers — audience-building tools)</h3>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Platform</th>
+          <th>Model</th>
+          <th>Monetization</th>
+          <th>Key Caveat</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>YouTube Shorts</td>
+          <td>Open to all YPP creators</td>
+          <td>45% of pooled ad revenue; $0.01–$0.07 RPM</td>
+          <td>Requires 1K subscribers + 10M Shorts views in 90 days for YPP</td>
+        </tr>
+        <tr>
+          <td>TikTok / PineDrama</td>
+          <td>PineDrama launched Jan 2026 — supplier-only, not open</td>
+          <td>TikTok ad-platform + creator marketplace</td>
+          <td>PineDrama shares suppliers with ShortMax, Stardust TV, Dreame — invite only</td>
+        </tr>
+        <tr>
+          <td>Instagram Reels</td>
+          <td>Open to all</td>
+          <td>No standing ad-share; brand partnerships via Creator Marketplace</td>
+          <td>Discovery and retargeting funnel only</td>
+        </tr>
+        <tr>
+          <td>Snapchat Spotlight</td>
+          <td>Unified Monetization (Feb 2025)</td>
+          <td>Ad revenue above 50K-follower floor</td>
+          <td>Original Rewards Program sunset Jan 31, 2025; high follower threshold</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+</section>
+
+<!-- MONETIZATION -->
+<section id="monetization" class="section">
+  <div class="container">
+    <span class="section-eyebrow">Section 2</span>
+    <h2 class="section-title">How the Money Works</h2>
+    <p class="section-intro">Vertical drama has six distinct monetization models. Which ones are available to an indie producer depends almost entirely on where they are in the pipeline.</p>
+
+    <div class="stat-row">
+      <div class="stat-block">
+        <span class="big accent">$250K</span>
+        <span class="caption">Typical Tier-1 buyout ceiling per 60–90 episode series</span>
+        <span class="source">Vitrina · TheWrap</span>
+      </div>
+      <div class="stat-block">
+        <span class="big">10–15%</span>
+        <span class="caption">Producer fee on top of platform production budget</span>
+        <span class="source">Vitrina Industry Data</span>
+      </div>
+      <div class="stat-block">
+        <span class="big gold">50/50</span>
+        <span class="caption">Vurt AVOD rev-share — best direct indie split available</span>
+        <span class="source">TechCrunch · Vurt</span>
+      </div>
+      <div class="stat-block">
+        <span class="big">9×</span>
+        <span class="caption">Typical platform marketing spend vs. production cost (binding constraint)</span>
+        <span class="source">Variety · MIP London 2026</span>
+      </div>
+    </div>
+
+    <div class="prose">
+      <h3>Buyout / Work-for-Hire (ReelShort, DramaBox, My Drama, Tier 2)</h3>
+      <p>When Tier-1 or Tier-2 platforms engage an outside producer, the deal structure is typically a flat-fee IP buyout ranging from $150,000–$250,000 per 60–90 episode series for U.S. originals, up to $300,000 under the SAG Verticals ceiling, with a premium "S-class" tier at $400K–$600K (Variety, Media Partners Asia). The platform retains all rights and all downstream profit. The producer fee of 10–15% is paid on top of the production budget, not the series fee.</p>
+      <p><strong>Practical reality:</strong> There is no published producer portal for finished-series buyouts at any Tier-1 platform. The most documented real-world indie test case — Kasey Esser's self-financed <em>Love Under Fire</em> at $100K — was targeting a "$1M-plus licensing sale" as of September 2025 reporting. Outcome as of publication is unconfirmed.</p>
+
+      <h3>IAP / Coin-Unlock Economics (Platform Revenue Only)</h3>
+      <p>Episode unlock models are the platform's primary engine. First 5–10 episodes are free; the remainder require virtual coin purchases. Unlocking one 80-episode series costs $37–$47 on ReelShort. Heavy users spend $20/week or up to $80/month (Omdia ARPU data). A U.S. user generates lifetime value 6× higher than users in other markets; North American revenue per download averages $4.70 vs. $2.00 globally (Diandian Data via Antom). This revenue flows to the platform — not directly to the producer unless a negotiated royalty is included in the buyout contract (rare).</p>
+
+      <h3>AVOD Revenue Share (Vurt, YouTube Shorts)</h3>
+      <p><strong>Vurt:</strong> 50/50 advertising revenue split; non-exclusive license; creator retains IP ownership. No minimum thresholds reported at launch.</p>
+      <p><strong>YouTube Shorts:</strong> Creator keeps 45% of allocated ad revenue from a pooled Shorts model. Real-world RPM is $0.01–$0.07 per 1,000 views, meaning roughly 3.3 million views ≈ $100. This is supplemental income, not a primary revenue line, but it compounds over the life of a catalog. Stack with Super Thanks (70% creator share), channel memberships, and YouTube Shopping affiliate once eligible.</p>
+
+      <h3>Brand-Funded Episodes / Branded Content</h3>
+      <p>Series with 50,000+ regular viewers can command $5,000–$50,000+ per integrated brand episode depending on audience demographics and reach (Garage Productions analysis, 2026). This segment is growing 30–50% faster than traditional influencer sponsorships, per Forbes April 2026. TikTok's PineDrama and Minis are explicitly designed for shoppable brand integration. The women-30–60 paying core aligns strongly with beauty, fashion, wellness, and financial services advertisers.</p>
+
+      <h3>Direct Fan Monetization (Patreon / Gumroad)</h3>
+      <p>Conservative benchmark: $500–$5,000/month per 1,000 engaged fans (Garage Productions). A series with 50K regular viewers and 10% conversion to a $5/month tier generates approximately $25,000/month. Jack Conte (Patreon co-founder/CEO) is an investor in Watch Club — signaling that direct-fan economics are explicitly part of the next-wave vertical drama thesis.</p>
+      <p><strong>The stacking roadmap:</strong> Direct fan support + AVOD ad revenue → brand sponsorships + platform rev-share → platform licensing + merchandise → IP licensing + premium platform partnerships.</p>
+
+      <h3>Marketing Reality Check</h3>
+      <p>Platform marketing spend is approximately 9× production cost on Tier-1 platforms (Variety / MIP London 2026 panel). QianFan, the leading microdrama marketing agency, deploys $50M+ annually across Meta, Instagram, and TikTok. 68% of U.S. microdrama-app ad spend goes to social networks (Sensor Tower via eMarketer). Multilingual dubbing increases ad consumption by 102%; multi-country deployment increases it 258% (TikTok, Crisp Seoul conference). For an indie producer, organic and community-built audience is the only sustainable acquisition path — paid CAC at scale will consume any platform buyout fee.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- AUDIENCE -->
+<section id="audience" class="section">
+  <div class="container">
+    <span class="section-eyebrow">Section 3</span>
+    <h2 class="section-title">Audience &amp; Demographics</h2>
+    <p class="section-intro">Vertical micro-drama has found a specific, loyal, high-spending audience. Understanding exactly who that audience is — and what they actually pay — is the most important planning input for any new series.</p>
+
+    <div class="stat-row">
+      <div class="stat-block">
+        <span class="big accent">Women</span>
+        <span class="caption">30–60 are the primary paying audience. Women 45–65 are the highest-spending sub-segment (Omdia, MPA).</span>
+        <span class="source">Omdia · Media Partners Asia</span>
+      </div>
+      <div class="stat-block">
+        <span class="big">$1.3B</span>
+        <span class="caption">U.S. market revenue in 2025 — projected $1.5B in 2026</span>
+        <span class="source">Omdia</span>
+      </div>
+      <div class="stat-block">
+        <span class="big gold">22</span>
+        <span class="caption">Episodes in a single sitting — documented binge behavior in the 25–35 female demographic</span>
+        <span class="source">Vitrina</span>
+      </div>
+      <div class="stat-block">
+        <span class="big">$4.70</span>
+        <span class="caption">U.S. revenue per download vs. $2.00 global average</span>
+        <span class="source">Diandian Data · Antom</span>
+      </div>
+    </div>
+
+    <div class="prose">
+      <h3>Who Is Watching — and Who Is Paying</h3>
+      <p>The <strong>primary paying audience</strong> across Omdia, Variety, and Media Partners Asia research converges on <strong>affluent urban U.S. women aged 30–60</strong>, with the highest-spending sub-segment being women 45–65 — previously the audience for daytime soaps and Kindle romance. A secondary and fast-growing segment is women 25–35 who demonstrate appointment-viewing behavior in 22-episode binge sessions (Vitrina).</p>
+      <p><strong>Note on surveys vs. spend data:</strong> General-population surveys (Statista 2025) show a younger skew (18–34) in self-reported viewership, but the <em>paying</em> cohort skews consistently older (30–60) per Omdia and Media Partners Asia primary research. Plan product and genre choices around the paying cohort, not the broader viewer base.</p>
+      <p>Henry Soong (Watch Club founder, ex-Facebook), on why this audience pays: <em>"The reason why people are willing to pay per episode is because it fills a similar emotional need as OnlyFans does"</em> — meaning parasocial intensity, not just entertainment.</p>
+
+      <h3>Geographic Distribution</h3>
+      <p>The U.S. is the largest single market, generating <strong>$1.3B in 2025</strong> and accounting for <strong>49% of global Q1 2025 IAP revenue</strong> (Sensor Tower). The U.S. is projected to represent close to half of all non-China revenue in 2026.</p>
+      <p><strong>Latin America</strong> is the fastest-growing install region — Q1 2025 installs up 69% QoQ to ~100M; Q3 2025 generated 176M installs (eMarketer, Sensor Tower). DramaBox outpaces Amazon Prime Video and Disney+ on daily mobile minutes in Mexico. <strong>Southeast Asia</strong> installs grew 61% QoQ. <strong>India</strong> is approaching $300M/year with 450M downloads and 100M MAU (Lumikai). The <strong>U.K. and Europe</strong> are 9–12 months behind the U.S. (Jen Cooper, Digital Content Next), with FlickReels generating higher daily usage per user than Amazon Prime Video in the U.K.</p>
+
+      <h3>Time Spent vs. Traditional Streaming</h3>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Platform</th>
+          <th>Daily Mobile Minutes per User</th>
+          <th>Source</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>ReelShort</td><td><strong>35.7 min</strong></td><td>Omdia Q4 2025</td></tr>
+        <tr><td>Amazon Prime Video</td><td>26.9 min</td><td>Omdia Q4 2025</td></tr>
+        <tr><td>Netflix</td><td>24.8 min</td><td>Omdia Q4 2025</td></tr>
+        <tr><td>Disney+</td><td>23.0 min</td><td>Omdia Q4 2025</td></tr>
+      </tbody>
+    </table>
+
+    <div class="prose">
+      <p><em>Note: Netflix has ~12M U.S. monthly active mobile users vs. ReelShort's ~1.1M (Omdia). Engagement intensity is very high but the total user base is far smaller.</em></p>
+      <p>In 2025, <strong>video streaming app downloads grew 39% YoY globally</strong> while <strong>short-drama app downloads grew 100%+</strong> and traditional streaming app downloads fell 4% (Sensor Tower State of Mobile 2026). Microdrama apps added 5.78 billion hours of global viewing time in 2025.</p>
+
+      <h3>Genre Demand</h3>
+      <p><strong>Romance dominates</strong> the paying audience: billionaire-CEO, contract marriage, and secret-heiress plots drive the women-45–65 core. Romantasy (vampires, werewolves) is the fastest-growing romance subgenre. Revenge/comeback/rebirth plots consistently rank in top performers across platforms.</p>
+      <p><strong>Thriller and horror are the fastest-growing emerging genres</strong> — thriller dramas achieve 40% higher retention than traditional romance; horror-mystery is growing twice as fast as romance, driven by younger audiences (Filmustage 2026 vertical drama analysis).</p>
+      <p><strong>Male-skewing action, mafia, and family melodrama</strong> are DramaBox's primary expansion lane. Survival/game-of-choice formats (Squid Game-adjacent) brought film-level production values into the vertical frame.</p>
+
+      <h3>What They Pay</h3>
+      <p>Unlocking one 80-episode series costs $37–$47 in ReelShort coins — <strong>more than a Netflix monthly subscription</strong>. Heavy users average $20/week or up to $80/month (Omdia ARPU). Completion rates for short-form vertical are 60–90% per episode (Socialinsider); the cliffhanger paywall is calibrated to place the IAP prompt at the exact moment of maximum emotional investment. Comment sections are a core part of the consumption experience — viewers report reading them as part of the ritual.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- RECOMMENDATIONS -->
+<section id="recommendations" class="section">
+  <div class="container">
+    <span class="section-eyebrow">Section 4</span>
+    <h2 class="section-title">The Indie Producer Roadmap</h2>
+    <p class="section-intro">A staged strategy from first series to first platform deal, based on what is actually available to an indie producer without existing platform relationships.</p>
+
+    <h3 style="font-family:'Playfair Display',serif;font-size:20px;margin-bottom:20px;color:var(--muted);">Stage 1 — Build Proof of Concept</h3>
+    <div class="rec-list">
+      <div class="rec-item">
+        <div class="rec-num">01</div>
+        <div class="rec-body">
+          <h4>Budget the first series at $80K–$150K</h4>
+          <p>This keeps the production well under the SAG Verticals $300K cap while covering a 60–80 episode series shot in 7–10 days. It also preserves negotiating leverage — a platform cannot undervalue what you have not overpaid for.</p>
+        </div>
+      </div>
+      <div class="rec-item">
+        <div class="rec-num">02</div>
+        <div class="rec-body">
+          <h4>Sign the SAG-AFTRA Verticals Agreement</h4>
+          <p>Contact EntContractsInfo@sagaftra.org. Being SAG-signatory is now a marketable differentiator after Playback (Holywater × Second Rodeo, premiered April 17, 2026) set the precedent. Rate floors: $250/day lead, $164/day supporting, on productions under $300K. Agreement expires June 30, 2026 — confirm renewal status.</p>
+        </div>
+      </div>
+      <div class="rec-item">
+        <div class="rec-num">03</div>
+        <div class="rec-body">
+          <h4>Target women-30–60 in romance/romantasy or thriller</h4>
+          <p>Genre is a market-fit decision before it is a creative one. The paying core is clear. Romance is the safe lane; thriller/horror offers higher retention and less competition. Don't launch a series into an unproven genre without hook-testing first.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Playfair Display',serif;font-size:20px;margin:40px 0 20px;color:var(--muted);">Stage 2 — Self-Distribute and Generate Signal</h3>
+    <div class="rec-list">
+      <div class="rec-item">
+        <div class="rec-num">04</div>
+        <div class="rec-body">
+          <h4>Direct-submit to Vurt</h4>
+          <p>myvurtpro.com — 50/50 AVOD rev share, 48–72 hour approval, non-exclusive license. This is the cleanest revenue path with retained IP ownership. Submit the full series and post new episodes weekly to build a catalog.</p>
+        </div>
+      </div>
+      <div class="rec-item">
+        <div class="rec-num">05</div>
+        <div class="rec-body">
+          <h4>Run a parallel YouTube Shorts channel</h4>
+          <p>Publish full episodes or clipped highlight cuts. Expect $0.01–$0.07 RPM — this is a long-tail asset and a discovery engine, not a near-term profit center. Catalog value compounds over 12–24 months.</p>
+        </div>
+      </div>
+      <div class="rec-item">
+        <div class="rec-num">06</div>
+        <div class="rec-body">
+          <h4>Use TikTok and Instagram Reels for hook retargeting</h4>
+          <p>Post 30–60 second watermarked teaser cuts driving viewers to the Vurt URL. Budget $5K–$15K for paid TikTok amplification. Track 3-second hold rate and completion rate — these are the exact metrics Tier-1 platforms grade on.</p>
+        </div>
+      </div>
+      <div class="rec-item">
+        <div class="rec-num">07</div>
+        <div class="rec-body">
+          <h4>Launch a Patreon tier at $5–$10/month</h4>
+          <p>Offer early episode access, ad-free viewing, and behind-the-scenes content. Conservative baseline: 500 paying patrons at $7 = ~$42K/year. This is real money before any platform deal exists, and it proves audience attachment.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Playfair Display',serif;font-size:20px;margin:40px 0 20px;color:var(--muted);">Stage 3 — Pitch the Industry (Months 4–9)</h3>
+    <div class="rec-list">
+      <div class="rec-item">
+        <div class="rec-num">08</div>
+        <div class="rec-body">
+          <h4>Once 100K+ viewer signal exists, pitch DramaBox development</h4>
+          <p>Most open Tier-1 development team. Contact Christianne Cruz / Kelly Tang. Enter via Stage 32 partnership if reps are unavailable. Lead with audience data, not just a screener.</p>
+        </div>
+      </div>
+      <div class="rec-item">
+        <div class="rec-num">09</div>
+        <div class="rec-body">
+          <h4>Sub-license your finished series via a specialist sales agent</h4>
+          <p>Harbour Rights (Hong Kong) is the documented model for Tier-2 placement globally. Approach GoodShort, NetShort, and ShortMax via agent rather than cold outreach.</p>
+        </div>
+      </div>
+      <div class="rec-item">
+        <div class="rec-num">10</div>
+        <div class="rec-body">
+          <h4>Approach Watch Club for Series 2</h4>
+          <p>Pitch with SAG-AFTRA credit and Series 1 performance data. Watch Club is WGA/SAG-signatory and explicitly targets creative differentiation from the romance-CEO template.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:40px;">
+      <h4>Three benchmarks that change the recommendation</h4>
+      <p><strong>Hook rate above 65% and Day 1 retention above 40%</strong> are the metrics Tier-1 platforms grade on (Vitrina). Below these thresholds, no buyout will materialize — continue iterating before pitching.<br><br>
+      <strong>If Vurt yields above $2K/month per series,</strong> lean into self-distribution and Patreon stacking. Below that, a buyout becomes more attractive relative to the opportunity cost.<br><br>
+      <strong>If TikTok PineDrama or Tubi Creatorverse Incubator opens self-submission,</strong> that materially changes options. Track quarterly — the platform landscape is shifting faster than this report will stay current.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CAVEATS -->
+<section id="caveats" class="section">
+  <div class="container">
+    <span class="section-eyebrow">Section 5</span>
+    <h2 class="section-title">Caveats &amp; Limitations</h2>
+
+    <div class="prose">
+      <div class="caveat">
+        <strong>Tier-1 buyout pricing for indie series is anecdotal.</strong> No deal at the $150K–$250K buyout level for an indie-produced finished series has been documented in trade press. Kasey Esser's <em>Love Under Fire</em> is the documented test case, and its "$1M-plus licensing sale" target remains unconfirmed as of the most recent reporting.
+      </div>
+      <div class="caveat">
+        <strong>Platform economics are opaque.</strong> Sensor Tower's IAP estimates exclude ad revenue, third-party Android stores, and direct payments. ReelShort and DramaBox's actual P&Ls are partially private; ReelShort is widely reported to be loss-making despite ~$1.2B 2025 GMV due to extreme customer acquisition costs.
+      </div>
+      <div class="caveat">
+        <strong>The IP environment is fragile.</strong> Plagiarism is endemic — Dianzhong (DramaBox parent) publicly accused ReelShort of copying its works in 2025. Watermarking, takedowns, and case law are still maturing. Maintain an originality log and dated draft records for every series.
+      </div>
+      <div class="caveat">
+        <strong>Format saturation risk.</strong> Romance-CEO-billionaire tropes are over-served. The 2026 industry consensus (HRTS, Crisp Seoul, MIP London panels) is that genuine breakout opportunity lies in thriller, horror, sports, and male-skewing genres where differentiation is still possible.
+      </div>
+      <div class="caveat">
+        <strong>AI is reshaping costs and competition simultaneously.</strong> AI-generated series are now moving through real distribution pipelines (Reel.AI's <em>The Billionaire's Return</em> into GoodShort; CreativeFitting crossed $10M ARR from an AI slate). Indies competing on cost alone will lose. The defensible moat is taste, performance discipline, and SAG-credentialed on-camera talent.
+      </div>
+      <div class="caveat">
+        <strong>The SAG-AFTRA Verticals Agreement sunsets June 30, 2026</strong> unless extended. Current rate floors should not be assumed permanent. Confirm renewal status before budgeting any series that shoots after that date.
+      </div>
+      <div class="caveat">
+        <strong>Demographic data is split.</strong> General-population surveys show younger skew (18–34) in viewership; industry primary research (Omdia, MPA) consistently identifies the paying core as women 30–60 (with 45–65 as highest spend). Build monetization plans around the paying cohort, not the broader viewer base.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>Vertical Micro-Drama: Distribution, Monetization &amp; Audience — Research Report · May 2026</div>
+    <div class="footer-sources">
+      <strong style="color:rgba(245,240,232,0.6);">Primary sources:</strong> Sensor Tower (State of Mobile 2026; State of Short Drama Apps 2025) · Omdia Q4 2025 mobile data (MIP London Feb 2026, Maria Rua Aguete) · Media Partners Asia · Variety (Todd Spangler; Crisp Seoul conference) · Deadline · The Hollywood Reporter · TheWrap · TechCrunch · Axios · Business Wire (Jan 15, 2026) · The Ankler / Like &amp; Subscribe (Natalie Jarvey) · Real Reel · Filmustage · Vitrina · eMarketer · Appfigures · SAG-AFTRA · Stage 32 · Antom · Diandian Data · Garage Productions · ACM Digital Library 2026 micro-drama study
+    </div>
+    <div style="margin-top:20px;opacity:0.4;">All market data current through May 2026. Platform policies, rates, and submission processes change frequently — verify directly with each platform before acting on any figures in this report.</div>
+  </div>
+</footer>
+
+<script>
+  // Intersection observer for fade-in sections
+  const sections = document.querySelectorAll('.section');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.05 });
+  sections.forEach(s => observer.observe(s));
+
+  // First section visible immediately
+  if (sections[0]) sections[0].classList.add('visible');
+</script>
+</body>
+</html>
